@@ -2,7 +2,7 @@
 //! JavaScript side (native functions registered with the Boa `Context`).
 
 use std::cell::RefCell;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 use blitz_dom::{BaseDocument, NodeId};
@@ -100,6 +100,8 @@ pub(crate) struct RuntimeState {
     pub dispatching_error_event: bool,
     /// How many `dispatchEvent` calls are running inside each other
     pub dispatch_depth: usize,
+    /// Elements whose `click()` is running, which does nothing when called again
+    pub clicking: HashSet<NodeId>,
     /// The document base URL, against which `fetch()` URLs are resolved
     pub base_url: Option<Url>,
     /// Fetcher backing `fetch()` (shared with `<script src>` and module loading)
