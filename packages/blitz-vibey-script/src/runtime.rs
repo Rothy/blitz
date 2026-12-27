@@ -25,6 +25,7 @@ pub(crate) use events::{PathItem, composed_path, element_click, node_dispatch_ev
 mod fetch;
 mod media;
 mod modules;
+pub(crate) mod mutation_observer;
 mod timers;
 pub(crate) use timers::FRAME_INTERVAL;
 mod window;
@@ -145,6 +146,7 @@ impl ScriptRuntime {
     pub fn run_jobs(&mut self, description: &str) {
         if let Err(error) = self.context.run_jobs() {
             report_js_error(&self.ctx, &mut self.context, description, &error);
+            mutation_observer::reschedule(&self.ctx, &mut self.context);
         }
     }
 
